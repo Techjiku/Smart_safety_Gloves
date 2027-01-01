@@ -1,4 +1,24 @@
+<div align="center">
+
 # Smart Safety Glove
+
+### A TECHJIKU engineering project
+
+Wearable assistance prototype built with ESP8266, buttons, LCD and audible alerts.
+
+[![TECHJIKU](https://img.shields.io/badge/TECHJIKU-Organisation-111111?style=for-the-badge&logo=github)](https://github.com/Techjiku) [![Website](https://img.shields.io/badge/Website-techjiku.co.in-0A7B83?style=for-the-badge&logo=googlechrome&logoColor=white)](https://techjiku.co.in)
+
+[Organisation](https://github.com/Techjiku) · [Website](https://techjiku.co.in) · [Instagram](https://instagram.com/techjiku) · [Contact](mailto:jikutech@gmail.com)
+
+</div>
+
+---
+
+> **Organisation:** TECHJIKU — *Engineering ideas into practical technology.*  
+> **Leadership:** [Jaishree45](https://github.com/Jaishree45) — Co-Founder & CTO (as listed on the leadership GitHub profile).  
+> **Project note:** This repository documents project-specific implementation, setup and limitations. Refer to the sections below before building or deploying.
+
+---
 
 A button-driven wearable assistance prototype built around an ESP8266 board. The glove lets a wearer display a simple request or emergency message and receive audible feedback, using controls that are easy to identify and operate.
 
