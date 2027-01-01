@@ -1,59 +1,84 @@
-# Smart_safety_Gloves
-# 🧤 Techjiku Safety Glove
-![Safety Glove Prototype](images/glove.jpg)
-> A smart emergency communication glove designed to help people quickly communicate their basic needs with a single button press
+# Smart Safety Glove
 
----
+A button-driven wearable assistance prototype built around an ESP8266 board. The glove lets a wearer display a simple request or emergency message and receive audible feedback, using controls that are easy to identify and operate.
 
-## 📖 Overview
+> **Project status:** This is an electronics prototype. It is not a certified medical device, personal alarm, or emergency-response system. Do not rely on it as the only way to request help.
 
-The **Techjiku Safety Glove** is a wearable IoT/electronics project developed to assist individuals who may have difficulty speaking or require instant emergency communication.
+## Features
 
-The glove allows the user to send predefined messages using dedicated buttons. It is ideal for elderly people, patients, specially-abled individuals, or emergency situations.
+- Three dedicated buttons for water, food, and emergency requests.
+- 16×2 I²C LCD for displaying the selected message.
+- Buzzer patterns that distinguish ordinary requests from the emergency alert.
+- Input pull-ups for the push buttons.
+- Compact ESP8266-based control firmware.
 
----
+## Hardware
 
-## ✨ Features
+| Component | Purpose |
+| --- | --- |
+| Wemos D1 mini / compatible ESP8266 board | Main controller |
+| 16×2 I²C LCD (address `0x27`) | Message display |
+| 3 push buttons | Water, food, and emergency inputs |
+| Buzzer | Audible feedback |
+| Battery / regulated power supply | Portable power |
+| Jumper wires and prototype board | Connections and assembly |
 
-- 🧤 Wearable smart glove
-- 🚰 Water request button
-- 🍽️ Food request button
-- 🚨 Emergency assistance button
-- 🔊 Audible buzzer feedback
-- 📟 LCD display for message indication
-- ⚡ Low power operation
+## Pin connections
 
+The pin assignments below match `Arduino ide Code/Smart_Gloves.ino`.
 
----
+| Signal | ESP8266 pin |
+| --- | --- |
+| Water button | `D5` |
+| Food button | `D6` |
+| Emergency button | `D7` |
+| Buzzer | `D3` |
+| LCD | I²C (`Wire` default pins for the selected board) |
 
-## 🛠 Hardware Used
+The buttons use `INPUT_PULLUP`: connect each button between its GPIO pin and GND. Confirm the LCD address and pin mapping for your exact board before powering the circuit.
 
-- Wemos D1 Mini 
-- Push Buttons ×3
-- 16x2 I2C LCD Display
-- Active Buzzer
-- Jumper Wires
-- PCB
-- Battery 
+## How it works
 
----
+1. On startup, the LCD is initialised and displays **All is Fine**.
+2. The firmware continuously checks the three buttons.
+3. A button press displays the matching request:
+   - Water — two short buzzer beeps.
+   - Food — three short buzzer beeps.
+   - Emergency — a repeating alternating short/long alert while the emergency button remains pressed.
+4. When no button is active, the display returns to **All is Fine**.
 
-## ⚙️ Working Principle
+## Getting started
 
-1. The user wears the safety glove.
-2. Three buttons are placed for different requests.
-3. When a button is pressed:
-   - The Arduino detects the input.
-   - The corresponding message is displayed on the LCD.
-   - The buzzer provides audible confirmation.
-4. The system waits for the next command.
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software).
+2. Install ESP8266 board support and select the board that matches your hardware.
+3. Install a compatible **LiquidCrystal_I2C** library.
+4. Open `Arduino ide Code/Smart_Gloves.ino`.
+5. Check the pin assignments and LCD I²C address.
+6. Connect the board, select its serial port, and upload the sketch.
+7. Test each button and buzzer pattern before fitting the circuit into the glove.
 
----
+## Repository structure
 
-## 📋 Button Functions
+```text
+.
+├── Arduino ide Code/
+│   └── Smart_Gloves.ino
+├── images/
+└── README.md
+```
 
-| Button | Function |
-|---------|----------|
-| Button 1 | 💧 Water Request |
-| Button 2 | 🍛 Food Request |
-| Button 3 | 🚨 Emergency Alert |
+## Notes and possible improvements
+
+- Add debouncing and non-blocking buzzer timing for more responsive input handling.
+- Add battery-level monitoring and a low-battery indication.
+- Consider wireless notifications only with a reliable communication path and a clearly defined receiver.
+- Use an enclosure and strain relief so wiring cannot pull loose during use.
+- Test the device with the intended wearer and provide an alternative way to call for help.
+
+## Contributing
+
+Suggestions, wiring improvements, and tested firmware changes are welcome. Include your board model, library version, wiring details, and steps to reproduce any issue.
+
+## Licence
+
+No licence is currently declared in this repository. Add a `LICENSE` file to define reuse and contribution permissions.
